@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect your Tesla</title>
+<style>body{font-family:-apple-system,sans-serif;padding:24px;max-width:600px;margin:auto}input{width:100%;font-size:17px;padding:12px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}button{font-size:18px;padding:14px 20px;margin-top:14px;border-radius:8px;border:0;background:#e82127;color:#fff;width:100%}</style></head>
+<body><h2>Connect your Tesla</h2><p>Paste the <b>Client ID</b> from your app's Credentials &amp; APIs tab on developer.tesla.com, then tap Sign in.</p>
+<input id="id" placeholder="Client ID" autocapitalize="off" autocorrect="off"><button onclick="go()">Sign in with Tesla</button>
+<script>function go(){var id=document.getElementById('id').value.trim();if(!id){alert('Paste your Client ID first');return}
+var s=Math.random().toString(36).slice(2);var q=new URLSearchParams({response_type:'code',client_id:id,redirect_uri:'https://tesla.noviceindustries.com/callback',scope:'openid offline_access vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds',state:s,prompt_missing_scopes:'true'});
+location.href='https://auth.tesla.com/oauth2/v3/authorize?'+q.toString()}</script></body></html>
